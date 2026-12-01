@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Геометрия 8Ә — Тікбұрышты үшбұрыштарды шешу. Тестер</title>
+<style>
+:root{
+  --ink:#1b2430; --muted:#5b6675; --line:#d6dbe2; --soft:#f4f6f9; --paper:#ffffff;
+  --navy:#1f3a5f; --navy2:#2c5282; --ok:#1e7a46; --bad:#a32d2d; --warn:#9a6700;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef1f5;color:var(--ink);
+  font-family:"Times New Roman",Georgia,"PT Serif",serif;font-size:17px;line-height:1.5}
+button,input,select{font-family:inherit;font-size:1rem}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 40px}
+header.top{background:var(--paper);border-bottom:3px double var(--navy);padding:18px 14px 14px;text-align:center}
+header.top .school{font-size:1.05rem;font-weight:bold;color:var(--navy);letter-spacing:.2px}
+header.top .teacher{color:var(--muted);margin-top:4px}
+header.top h1{font-size:1.45rem;margin:10px 0 2px;font-weight:bold}
+header.top .sub{color:var(--muted);font-size:.95rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px}
+.badge{display:inline-block;border:1px solid var(--navy);color:var(--navy);padding:2px 10px;border-radius:3px;font-size:.85rem}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);padding:9px 18px;border-radius:3px;cursor:pointer}
+.btn:hover{background:var(--navy2)}
+.btn:disabled{background:#aab3bf;border-color:#aab3bf;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:5px 12px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.card.teach{border-top-color:#6b7a8f;background:#fbfcfd}
+.card .date{font-weight:bold;color:var(--navy);font-size:1.05rem}
+.card .kind{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.card .topic{font-weight:bold}
+.card .goal{font-size:.9rem;color:var(--muted)}
+.card .status{font-size:.9rem;margin-top:2px}
+.card .status.open{color:var(--ok)}
+.card .status.closed{color:var(--bad)}
+.card .act{margin-top:auto;padding-top:8px}
+.rowlabel{grid-column:1/-1;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;margin-top:6px}
+.panel{background:var(--paper);border:1px solid var(--line);padding:20px 22px;max-width:760px;margin:18px auto}
+.panel h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+.panel .meta{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+label.f{display:block;font-weight:bold;margin:12px 0 4px}
+input.t,select.t{width:100%;padding:9px 10px;border:1px solid #aeb7c2;border-radius:3px;background:#fff}
+.rules{background:var(--soft);border-left:3px solid var(--navy);padding:10px 12px;font-size:.93rem;margin:14px 0}
+.rules ul{margin:4px 0 0 18px;padding:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;font-size:.95rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:bold;border:1px solid var(--navy);padding:2px 10px;border-radius:3px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.prog{height:4px;background:var(--line);margin-bottom:14px}
+.prog>div{height:100%;background:var(--navy)}
+.qtext{font-size:1.08rem;margin:6px 0 10px}
+.fig{text-align:center;margin:8px 0 12px}
+.fig svg{max-width:100%;height:auto}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #c3cad3;padding:9px 12px;border-radius:3px;cursor:pointer;background:#fff}
+.opt:hover{background:var(--soft)}
+.opt.sel{border-color:var(--navy);background:#e9eff7;box-shadow:inset 3px 0 0 var(--navy)}
+.opt .L{font-weight:bold;min-width:22px;color:var(--navy)}
+.opt.right{border-color:var(--ok);background:#eaf5ee}
+.num{display:flex;flex-direction:column;gap:8px;max-width:320px}
+.num input{font-size:1.2rem;padding:10px;border:1px solid #9aa5b2;border-radius:3px}
+.hint{font-size:.88rem;color:var(--muted)}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.ov{text-decoration:overline}
+.modal{position:fixed;inset:0;background:rgba(20,28,40,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal .box{background:#fff;max-width:460px;width:100%;padding:20px;border-top:4px solid var(--bad)}
+.modal .box.n{border-top-color:var(--navy)}
+.modal h3{margin:0 0 8px}
+.res{font-size:1.1rem}
+.res table{border-collapse:collapse;width:100%;margin:10px 0}
+.res td{border:1px solid var(--line);padding:6px 10px}
+.res td:first-child{color:var(--muted);width:55%}
+.big{font-size:2rem;font-weight:bold;color:var(--navy)}
+.okc{color:var(--ok);font-weight:bold}.badc{color:var(--bad);font-weight:bold}
+.theory{background:var(--soft);border:1px solid var(--line);padding:14px 16px;margin:12px 0 18px}
+.theory h3{margin:0 0 8px;color:var(--navy)}
+.theory p{margin:6px 0}
+i.ru,.ru{color:#4a5568;font-style:italic;display:block;font-size:.93rem}
+.formulas{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0;padding:8px 10px;background:#fff;border:1px dashed #b8c1cc}
+table.tb{border-collapse:collapse;margin:8px 0;background:#fff}
+table.tb td,table.tb th{border:1px solid #9aa5b2;padding:5px 12px;text-align:center}
+table.tb th{background:#e9eef4}
+.task{border:1px solid var(--line);padding:12px 14px;margin:12px 0;background:#fff}
+.task .n{font-weight:bold;color:var(--navy)}
+.sol{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.ans{font-weight:bold;color:var(--ok)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px}
+.err{color:var(--bad);font-size:.9rem}
+.opt.wrong{border-color:var(--bad);background:#fbeaea;box-shadow:inset 3px 0 0 var(--bad)}
+.opt.lock{cursor:default}
+.chk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.verdict{font-weight:bold}
+.num input.ok{border-color:var(--ok);background:#eaf5ee}
+.num input.no{border-color:var(--bad);background:#fbeaea}
+.sol.hid{display:none}
+@media print{.sol.hid{display:block}.chk{display:none}.noprint{display:none!important}body{background:#fff}.panel{border:none;max-width:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+
+<script>
+/* ================= БАПТАУЛАР / НАСТРОЙКИ ================= */
+// Apps Script веб-қосымшасының URL-ін осында қойыңыз (Deploy → Web app → URL)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcSKMBt1n3cG33PBlQ0R-lMnCf6ne3Frzxn_XsIRT8ETJQnW6bNYICrGwYjaBJjbPF7A/exec';
+const TEACHER_PASSWORD = 'algebra8';
+const Q_TIME = 150;           // 2 мин 30 с — әр сұраққа
+const OPEN_HOUR_LOCAL = 8;    // 08:00
+const TZ_OFFSET_H = 5;        // Қызылорда уақыты, UTC+5
+const SCHOOL = 'Шапық Шөкин атындағы жалпы орта білім беру гимназия-мектебі';
+const TEACHER = 'Кунгозин Даулет Багдашұлы';
+const SUBJECT = 'Геометрия';
+const CLASSES = ['8Ә'];
+
+/* ================= КӨМЕКШІ ФУНКЦИЯЛАР ================= */
+const f = (a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip = h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'');
+let QN = 0;
+function m(q, fig, correct, wrong, sol){ return {t:'mc', q, fig, correct, wrong, sol}; }
+function n(q, fig, ans, sol){ return {t:'num', q, fig, ans, sol}; }
+
+/* ---------- SVG: тікбұрышты үшбұрыш (∠C = 90°) ---------- */
+// r = BC/AC; a = BC белгісі, b = AC белгісі, c = AB белгісі, A,B — бұрыш белгілері
+function tri(o){
+  const r=o.r, maxW=250, maxH=170;
+  let w,h; if(r>=maxH/maxW){h=maxH;w=maxH/r;}else{w=maxW;h=maxW*r;}
+  const L=56, T=30, Cx=L, Cy=T+h, Ax=L+w, Ay=T+h, Bx=L, By=T;
+  const W=L+w+70, H=T+h+46;
+  let s=`<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman,serif" font-size="17">`;
+  s+=`<polygon points="${Cx},${Cy} ${Ax},${Ay} ${Bx},${By}" fill="#f3f6fa" stroke="#1b2430" stroke-width="2"/>`;
+  s+=`<polyline points="${Cx+13},${Cy} ${Cx+13},${Cy-13} ${Cx},${Cy-13}" fill="none" stroke="#1b2430" stroke-width="1.4"/>`;
+  const ux=(Bx-Ax), uy=(By-Ay), len=Math.hypot(ux,uy), dx=ux/len, dy=uy/len;
+  if(o.A){ const R=30; const p1=[Ax-R,Ay], p2=[Ax+dx*R,Ay+dy*R];
+    s+=`<path d="M${p1[0]},${p1[1]} A${R},${R} 0 0 1 ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" fill="none" stroke="#2c5282" stroke-width="1.6"/>`;
+    const mx=(-1+dx), my=(0+dy), ml=Math.hypot(mx,my);
+    s+=`<text x="${(Ax+mx/ml*50).toFixed(1)}" y="${(Ay+my/ml*50+5).toFixed(1)}" text-anchor="middle" fill="#2c5282" font-size="15">${o.A}</text>`; }
+  if(o.B){ const R=28; const p1=[Bx-dx*R,By-dy*R], p2=[Bx,By+R];
+    s+=`<path d="M${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${R},${R} 0 0 1 ${p2[0]},${p2[1]}" fill="none" stroke="#2c5282" stroke-width="1.6"/>`;
+    const mx=(-dx+0), my=(-dy+1), ml=Math.hypot(mx,my);
+    s+=`<text x="${(Bx+mx/ml*46).toFixed(1)}" y="${(By+my/ml*46+5).toFixed(1)}" text-anchor="middle" fill="#2c5282" font-size="15">${o.B}</text>`; }
+  s+=`<text x="${Cx-18}" y="${Cy+18}" font-weight="bold" font-style="italic">C</text>`;
+  s+=`<text x="${Ax+6}" y="${Ay+18}" font-weight="bold" font-style="italic">A</text>`;
+  s+=`<text x="${Bx-18}" y="${By-6}" font-weight="bold" font-style="italic">B</text>`;
+  if(o.b) s+=`<text x="${(Cx+Ax)/2}" y="${Cy+22}" text-anchor="middle" fill="#a32d2d">${o.b}</text>`;
+  if(o.a) s+=`<text x="${Cx-8}" y="${(Cy+By)/2+5}" text-anchor="end" fill="#a32d2d">${o.a}</text>`;
+  if(o.c){ const nx=-dy, ny=dx; const sx=nx<0?-nx:nx, sy=nx<0?-ny:ny; // сыртқа нормаль (оң-жоғары)
+    s+=`<text x="${((Ax+Bx)/2+sx*18).toFixed(1)}" y="${((Ay+By)/2+sy*18+5).toFixed(1)}" text-anchor="start" fill="#a32d2d">${o.c}</text>`; }
+  return s+'</svg>';
+}
+/* ---------- SVG: тіктөртбұрыш ABCD, AC диагоналі ---------- */
+function rect(o){
+  const r=o.r, maxW=260, maxH=160; let w,h; if(r>=maxH/maxW){h=maxH;w=maxH/r;}else{w=maxW;h=maxW*r;}
+  const L=34,T=28, Ax=L,Ay=T+h, Dx=L+w,Dy=T+h, Cx=L+w,Cy=T, Bx=L,By=T, W=L+w+40, H=T+h+40;
+  let s=`<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman,serif" font-size="17">`;
+  s+=`<rect x="${L}" y="${T}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#f3f6fa" stroke="#1b2430" stroke-width="2"/>`;
+  s+=`<line x1="${Ax}" y1="${Ay}" x2="${Cx}" y2="${Cy}" stroke="#1b2430" stroke-width="1.6"/>`;
+  const len=Math.hypot(w,h), dx=w/len, dy=-h/len, R=34;
+  s+=`<path d="M${(Ax+dx*R).toFixed(1)},${(Ay+dy*R).toFixed(1)} A${R},${R} 0 0 1 ${Ax+R},${Ay}" fill="none" stroke="#2c5282" stroke-width="1.6"/>`;
+  const mx=dx+1,my=dy,ml=Math.hypot(mx,my);
+  s+=`<text x="${(Ax+mx/ml*52).toFixed(1)}" y="${(Ay+my/ml*52+5).toFixed(1)}" text-anchor="middle" fill="#2c5282" font-size="15">${o.ang}</text>`;
+  s+=`<text x="${Ax-18}" y="${Ay+16}" font-weight="bold" font-style="italic">A</text><text x="${Bx-18}" y="${By-4}" font-weight="bold" font-style="italic">B</text><text x="${Cx+5}" y="${Cy-4}" font-weight="bold" font-style="italic">C</text><text x="${Dx+5}" y="${Dy+16}" font-weight="bold" font-style="italic">D</text>`;
+  if(o.d) s+=`<text x="${(Ax+Cx)/2-10}" y="${(Ay+Cy)/2-8}" text-anchor="end" fill="#a32d2d">${o.d}</text>`;
+  return s+'</svg>';
+}
+/* ---------- SVG: теңбүйірлі үшбұрыш ABC (AB = BC), BH биіктігі ---------- */
+function iso(o){
+  const r=o.r, w=280; let h=w/2*r; if(h>170){h=170;}
+  const ww = h/r*2, L=34, T=30, Ax=L, Ay=T+h, Cx=L+ww, Cy=T+h, Bx=L+ww/2, By=T, Hx=Bx, Hy=Ay, W=L+ww+40, H=T+h+40;
+  let s=`<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman,serif" font-size="17">`;
+  s+=`<polygon points="${Ax},${Ay} ${Bx.toFixed(1)},${By} ${Cx.toFixed(1)},${Cy}" fill="#f3f6fa" stroke="#1b2430" stroke-width="2"/>`;
+  s+=`<line x1="${Bx.toFixed(1)}" y1="${By}" x2="${Hx.toFixed(1)}" y2="${Hy}" stroke="#1b2430" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+  s+=`<polyline points="${(Hx+11).toFixed(1)},${Hy} ${(Hx+11).toFixed(1)},${Hy-11} ${Hx.toFixed(1)},${Hy-11}" fill="none" stroke="#1b2430" stroke-width="1.3"/>`;
+  const len=Math.hypot(ww/2,h), dx=(ww/2)/len, dy=-h/len, R=32;
+  s+=`<path d="M${(Ax+dx*R).toFixed(1)},${(Ay+dy*R).toFixed(1)} A${R},${R} 0 0 1 ${Ax+R},${Ay}" fill="none" stroke="#2c5282" stroke-width="1.6"/>`;
+  const mx=dx+1,my=dy,ml=Math.hypot(mx,my);
+  s+=`<text x="${(Ax+mx/ml*50).toFixed(1)}" y="${(Ay+my/ml*50+5).toFixed(1)}" text-anchor="middle" fill="#2c5282" font-size="15">${o.ang}</text>`;
+  s+=`<text x="${Ax-16}" y="${Ay+16}" font-weight="bold" font-style="italic">A</text><text x="${(Bx-6).toFixed(1)}" y="${By-6}" font-weight="bold" font-style="italic">B</text><text x="${(Cx+4).toFixed(1)}" y="${Cy+16}" font-weight="bold" font-style="italic">C</text><text x="${(Hx-6).toFixed(1)}" y="${Hy+20}" font-weight="bold" font-style="italic">H</text>`;
+  if(o.ab) s+=`<text x="${((Ax+Bx)/2-10).toFixed(1)}" y="${((Ay+By)/2).toFixed(1)}" text-anchor="end" fill="#a32d2d">${o.ab}</text>`;
+  if(o.bc) s+=`<text x="${((Cx+Bx)/2+10).toFixed(1)}" y="${((Cy+By)/2).toFixed(1)}" fill="#a32d2d">${o.bc}</text>`;
+  if(o.bh) s+=`<text x="${(Bx+6).toFixed(1)}" y="${((By+Hy)/2).toFixed(1)}" fill="#a32d2d">${o.bh}</text>`;
+  return s+'</svg>';
+}
+/* ---------- SVG: координаталық тор, сәулелер ---------- */
+// pts: {A:[x,y],...}; single — бір нүкте, α бұрышы белгіленеді
+function grid(pts, opt={}){
+  const N=opt.n||8, c=30, L=34, T=22, W=L+N*c+34, H=T+N*c+36;
+  const X=x=>L+x*c, Y=y=>T+(N-y)*c;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman,serif" font-size="13">`;
+  for(let i=0;i<=N;i++){
+    s+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(N)}" stroke="#c9d1db" stroke-width="1"/>`;
+    s+=`<line x1="${X(0)}" y1="${Y(i)}" x2="${X(N)}" y2="${Y(i)}" stroke="#c9d1db" stroke-width="1"/>`;
+  }
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(N)+18}" y2="${Y(0)}" stroke="#1b2430" stroke-width="1.6"/><polygon points="${X(N)+22},${Y(0)} ${X(N)+12},${Y(0)-4} ${X(N)+12},${Y(0)+4}" fill="#1b2430"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(N)-14}" stroke="#1b2430" stroke-width="1.6"/><polygon points="${X(0)},${Y(N)-18} ${X(0)-4},${Y(N)-8} ${X(0)+4},${Y(N)-8}" fill="#1b2430"/>`;
+  for(let i=1;i<=N;i++){
+    s+=`<text x="${X(i)}" y="${Y(0)+16}" text-anchor="middle">${i}</text>`;
+    s+=`<text x="${X(0)-7}" y="${Y(i)+4}" text-anchor="end">${i}</text>`;
+  }
+  s+=`<text x="${X(0)-8}" y="${Y(0)+16}" text-anchor="end" font-style="italic" font-size="15">O</text>`;
+  s+=`<text x="${X(N)+20}" y="${Y(0)+18}" font-style="italic" font-size="15">x</text><text x="${X(0)+8}" y="${Y(N)-8}" font-style="italic" font-size="15">y</text>`;
+  const keys=Object.keys(pts);
+  keys.forEach(k=>{ const [x,y]=pts[k]; const t=Math.min(N/x,N/y);
+    const ex=opt.single?x:x*t, ey=opt.single?y:y*t;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(ex)}" y2="${Y(ey)}" stroke="#1f3a5f" stroke-width="2"/>`;
+    s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#a32d2d"/>`;
+    s+=`<text x="${X(x)+6}" y="${Y(y)-6}" font-weight="bold" font-style="italic" font-size="16" fill="#a32d2d">${k}</text>`;
+    if(opt.single){ const R=34, l=Math.hypot(x,y), dx=x/l, dy=-y/l;
+      s+=`<path d="M${(X(0)+dx*R).toFixed(1)},${(Y(0)+dy*R).toFixed(1)} A${R},${R} 0 0 1 ${X(0)+R},${Y(0)}" fill="none" stroke="#2c5282" stroke-width="1.6"/>`;
+      const mx=dx+1,my=dy,ml=Math.hypot(mx,my);
+      s+=`<text x="${(X(0)+mx/ml*48).toFixed(1)}" y="${(Y(0)+my/ml*48+5).toFixed(1)}" text-anchor="middle" fill="#2c5282" font-size="16" font-style="italic">α</text>`;
+    }
+  });
+  return s+'</svg>';
+}
+const T30=Math.tan(Math.PI/6), T60=Math.tan(Math.PI/3);
+const SR3=f('√3','2'), SR2=f('√2','2'), S33=f('√3','3');
+
+/* ================= ТЕОРИЯ ================= */
+const TH = {
+t1:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p>Тікбұрышты үшбұрышта сүйір бұрыштың <b>синусы</b> — қарсы жатқан катеттің гипотенузаға қатынасы, <b>косинусы</b> — іргелес катеттің гипотенузаға қатынасы.<i class="ru">Синус острого угла прямоугольного треугольника — отношение противолежащего катета к гипотенузе, косинус — отношение прилежащего катета к гипотенузе.</i></p>
+<p><b>Тангенсі</b> — қарсы жатқан катеттің іргелес катетке қатынасы, <b>котангенсі</b> — іргелес катеттің қарсы жатқан катетке қатынасы.<i class="ru">Тангенс — отношение противолежащего катета к прилежащему, котангенс — отношение прилежащего катета к противолежащему.</i></p>
+<div class="formulas"><span>sin²α + cos²α = 1</span><span>tg α = ${f('sin α','cos α')}</span><span>ctg α = ${f('cos α','sin α')}</span><span>tg α · ctg α = 1</span><span>1 + tg²α = ${f('1','cos²α')}</span><span>1 + ctg²α = ${f('1','sin²α')}</span></div>
+<p><b>Негізгі тригонометриялық тепе-теңдік</b> sin²α + cos²α = 1 Пифагор теоремасынан шығады: a² + b² = c² теңдігін c²-қа бөлеміз.<i class="ru">Основное тригонометрическое тождество следует из теоремы Пифагора: делим a² + b² = c² на c².</i></p>
+<p><b>Алгоритм.</b> Біреуі белгілі болса: 1) негізгі тепе-теңдіктен екіншісін табамыз: cos α = √(1 − sin²α); 2) tg α = sin α : cos α; 3) ctg α = 1 : tg α. Сүйір бұрыш үшін барлық мәндер оң.<i class="ru">Алгоритм. Если известно одно значение: 1) из основного тождества находим второе; 2) tg α = sin α : cos α; 3) ctg α = 1 : tg α. Для острого угла все значения положительны.</i></p>`,
+t2:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p><b>tg α = ${f('a','b')} бойынша бұрыш салу:</b> тік бұрыш саламыз, оның бір қабырғасына b, екіншісіне a кесіндісін өлшеп саламыз, ұштарын қосамыз. b катетіне іргелес (a катетіне қарсы) бұрыш — ізделінді α.<i class="ru">Построение угла по tg α = a/b: строим прямой угол, на сторонах откладываем отрезки b и a, соединяем концы. Угол, прилежащий к катету b (противолежащий катету a), — искомый угол α.</i></p>
+<p><b>ctg α = ${f('a','b')}:</b> іргелес катет — a, қарсы жатқан катет — b.<i class="ru">Для ctg α = a/b: прилежащий катет — a, противолежащий — b.</i></p>
+<p><b>sin α = ${f('a','c')} (a &lt; c):</b> тік бұрыштың бір қабырғасына a кесіндісін саламыз, оның ұшынан радиусы c доға жүргізіп, екінші қабырғамен қиылыстырамыз. Гипотенуза — c, a катетіне қарсы бұрыш — α.<i class="ru">Для sin α = a/c: на одной стороне прямого угла откладываем катет a, из его конца циркулем радиусом c засекаем другую сторону. Гипотенуза — c, угол против катета a — искомый.</i></p>
+<p><b>cos α = ${f('a','c')}:</b> катет a және гипотенуза c; a катетіне іргелес бұрыш — α.<i class="ru">Для cos α = a/c: катет a и гипотенуза c; угол, прилежащий к катету a, — искомый.</i></p>
+<p><b>Шарт:</b> сүйір бұрыш үшін 0 &lt; sin α &lt; 1, 0 &lt; cos α &lt; 1; tg α мен ctg α — кез келген оң сан.<i class="ru">Условие: для острого угла 0 &lt; sin α &lt; 1 и 0 &lt; cos α &lt; 1; tg α и ctg α — любые положительные числа.</i></p>
+<p><b>Координаталық торда:</b> O(0; 0) нүктесінен M(x; y) арқылы өтетін сәуле Ox осімен α бұрышын жасайды: tg α = ${f('y','x')}, OM = √(x² + y²), sin α = ${f('y','OM')}, cos α = ${f('x','OM')}.<i class="ru">На клетчатой плоскости луч OM, M(x; y), образует с осью Ox угол α: tg α = y/x, OM = √(x² + y²), sin α = y/OM, cos α = x/OM.</i></p>`,
+t3:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p>30°, 60° бұрыштары бар тікбұрышты үшбұрышта <b>30° бұрышқа қарсы жатқан катет гипотенузаның жартысына тең</b>. 45° бұрышы бар тікбұрышты үшбұрыш теңбүйірлі: катеттері тең, гипотенуза c = a√2.<i class="ru">В прямоугольном треугольнике с углами 30° и 60° катет против угла 30° равен половине гипотенузы. Прямоугольный треугольник с углом 45° равнобедренный: катеты равны, гипотенуза c = a√2.</i></p>
+<table class="tb"><tr><th>α</th><th>30°</th><th>45°</th><th>60°</th></tr>
+<tr><th>sin α</th><td>${f(1,2)}</td><td>${SR2}</td><td>${SR3}</td></tr>
+<tr><th>cos α</th><td>${SR3}</td><td>${SR2}</td><td>${f(1,2)}</td></tr>
+<tr><th>tg α</th><td>${S33}</td><td>1</td><td>√3</td></tr>
+<tr><th>ctg α</th><td>√3</td><td>1</td><td>${S33}</td></tr></table>
+<p>Есте сақтау: sin 30° = cos 60°, sin 60° = cos 30°, tg 30° = ctg 60° (толықтауыш бұрыштар: sin α = cos(90° − α)).<i class="ru">Запомнить: sin 30° = cos 60°, sin 60° = cos 30°, tg 30° = ctg 60° (дополнительные углы: sin α = cos(90° − α)).</i></p>`,
+t4:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p>ABC тікбұрышты үшбұрышында (∠C = 90°) a = BC, b = AC, c = AB болсын. Онда:<i class="ru">Пусть в прямоугольном треугольнике ABC (∠C = 90°) a = BC, b = AC, c = AB. Тогда:</i></p>
+<div class="formulas"><span>a = c · sin A</span><span>b = c · cos A</span><span>a = b · tg A</span><span>b = a · ctg A</span><span>c = ${f('a','sin A')}</span><span>c = ${f('b','cos A')}</span></div>
+<p><b>30°:</b> қарсы катет = c/2, екінші катет = ${f('c√3','2')}. <b>45°:</b> катеттер тең, c = a√2. <b>60°:</b> іргелес катет = c/2, қарсы катет = ${f('c√3','2')}.<i class="ru">30°: противолежащий катет = c/2, другой катет = c√3/2. 45°: катеты равны, c = a√2. 60°: прилежащий катет = c/2, противолежащий = c√3/2.</i></p>
+<p>Кесте мәндері: sin 30° = cos 60° = ${f(1,2)}; sin 60° = cos 30° = ${SR3}; sin 45° = cos 45° = ${SR2}; tg 30° = ${S33}; tg 45° = 1; tg 60° = √3.<i class="ru">Табличные значения тригонометрических функций.</i></p>`,
+t5:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p><b>Тікбұрышты үшбұрышты шешу</b> — оның берілген екі элементі (кемінде біреуі қабырға) бойынша қалған қабырғалары мен бұрыштарын табу.<i class="ru">Решить прямоугольный треугольник — по двум данным элементам (хотя бы один — сторона) найти остальные стороны и углы.</i></p>
+<table class="tb"><tr><th>Берілгені</th><th>Табу жолы</th></tr>
+<tr><td>Екі катет a, b</td><td>c = √(a² + b²); tg A = a/b; ∠B = 90° − ∠A</td></tr>
+<tr><td>Катет a, гипотенуза c</td><td>b = √(c² − a²); sin A = a/c; ∠B = 90° − ∠A</td></tr>
+<tr><td>Гипотенуза c, ∠A</td><td>a = c·sin A; b = c·cos A; ∠B = 90° − ∠A</td></tr>
+<tr><td>Катет b, ∠A</td><td>a = b·tg A; c = b/cos A; ∠B = 90° − ∠A</td></tr></table>
+<i class="ru">Даны два катета; катет и гипотенуза; гипотенуза и острый угол; катет и острый угол — способы решения указаны в таблице.</i>
+<p>Сүйір бұрыштардың қосындысы: ∠A + ∠B = 90°. Пифагор теоремасы: a² + b² = c².<i class="ru">Сумма острых углов: ∠A + ∠B = 90°. Теорема Пифагора: a² + b² = c².</i></p>`,
+t6:`<h3>Қысқаша теория <span class="hint">/ Краткая теория</span></h3>
+<p>Тікбұрышты үшбұрыштың элементтерін табу үшін: a = c·sin A, b = c·cos A, a = b·tg A, c = √(a² + b²), ∠A + ∠B = 90°.<i class="ru">Для нахождения элементов прямоугольного треугольника: a = c·sin A, b = c·cos A, a = b·tg A, c = √(a² + b²), ∠A + ∠B = 90°.</i></p>
+<p><b>Тіктөртбұрыш:</b> диагональ оны екі тең тікбұрышты үшбұрышқа бөледі (ACD үшбұрышында ∠D = 90°, гипотенуза — AC).<i class="ru">Прямоугольник: диагональ делит его на два равных прямоугольных треугольника (в треугольнике ACD ∠D = 90°, гипотенуза — AC).</i></p>
+<p><b>Теңбүйірлі үшбұрыш:</b> табанға түсірілген BH биіктігі оны екі тең тікбұрышты үшбұрышқа бөледі, AH = HC.<i class="ru">Равнобедренный треугольник: высота BH, проведённая к основанию, делит его на два равных прямоугольных треугольника, AH = HC.</i></p>
+<p>Тікбұрышты үшбұрыштың ауданы S = ½·a·b, периметрі P = a + b + c. Кесте: sin 30° = ½, cos 30° = ${SR3}, sin 45° = cos 45° = ${SR2}, tg 60° = √3.<i class="ru">Площадь прямоугольного треугольника S = ½·a·b, периметр P = a + b + c.</i></p>`
+};
+
+/* ================= ТЕСТ ДЕРЕКТЕРІ ================= */
+const sa='sin α', ca='cos α', ta='tg α', cta='ctg α';
+const Q_TRI='Суретте ABC тікбұрышты үшбұрышы берілген (∠C = 90°).';
+const GRID4='Координаталық торда O нүктесінен шығатын OA, OB, OC, OD сәулелері берілген.';
+const TOPICS = [
+{ id:1, date:'02.12.2026', day:'сәрсенбі', title:'Негізгі тригонометриялық тепе-теңдіктер', code:'8.1.3.24',
+  goal:'sin α, cos α, tg α және ctg α мәндерін олардың біреуінің берілген мәні бойынша табу', th:TH.t1,
+  v:[
+  [ m(`α — сүйір бұрыш, sin α = ${f(3,5)}. cos α неге тең?`,null,f(4,5),[f(3,4),f(2,5),f(5,4)]),
+    m(`α — сүйір бұрыш, cos α = ${f(12,13)}. sin α неге тең?`,null,f(5,13),[f(12,5),f(1,13),f(5,12)]),
+    m(`α — сүйір бұрыш, sin α = 0,8. tg α неге тең?`,null,f(4,3),[f(3,4),'0,6','0,48']),
+    m(`tg α = 2. ctg α неге тең?`,null,f(1,2),['2','−2','4']),
+    m(`α — сүйір бұрыш, tg α = ${f(3,4)}. cos α неге тең?`,null,f(4,5),[f(3,5),f(5,4),f(3,4)]),
+    m(`${Q_TRI} AC = 8, BC = 6, AB = 10. sin A неге тең?`,tri({r:6/8,b:'8',a:'6',c:'10'}),f(3,5),[f(4,5),f(3,4),f(4,3)]),
+    m(`Кез келген сүйір бұрыш α үшін қай теңдік дұрыс?`,null,'sin²α + cos²α = 1',['sin α + cos α = 1','tg α + ctg α = 1','sin²α − cos²α = 1']),
+    m(`α — сүйір бұрыш, sin α = ${f(5,13)}. ctg α неге тең?`,null,f(12,5),[f(5,12),f(13,12),f(13,5)]),
+    n(`α — сүйір бұрыш, sin α = 0,6. tg α мәнін табыңыз.`,null,0.75),
+    n(`α — сүйір бұрыш, cos α = 0,6. sin²α − 1 өрнегінің мәнін табыңыз.`,null,-0.36) ],
+  [ m(`α — сүйір бұрыш, cos α = ${f(3,5)}. sin α неге тең?`,null,f(4,5),[f(3,4),f(2,5),f(5,3)]),
+    m(`α — сүйір бұрыш, sin α = ${f(8,17)}. cos α неге тең?`,null,f(15,17),[f(9,17),f(8,15),f(17,15)]),
+    m(`α — сүйір бұрыш, cos α = 0,6. tg α неге тең?`,null,f(4,3),[f(3,4),'0,48','0,8']),
+    m(`ctg α = 5. tg α неге тең?`,null,f(1,5),['5','−5','25']),
+    m(`α — сүйір бұрыш, ctg α = ${f(3,4)}. sin α неге тең?`,null,f(4,5),[f(3,5),f(3,4),f(5,4)]),
+    m(`${Q_TRI} AC = 5, BC = 12, AB = 13. cos A неге тең?`,tri({r:12/5,b:'5',a:'12',c:'13'}),f(5,13),[f(12,13),f(5,12),f(12,5)]),
+    m(`Кез келген сүйір бұрыш α үшін қай теңдік дұрыс?`,null,'tg α · ctg α = 1',['tg α · ctg α = 0','sin α · cos α = 1',`tg α = ${f(ca,sa)}`]),
+    m(`α — сүйір бұрыш, cos α = ${f(8,17)}. tg α неге тең?`,null,f(15,8),[f(8,15),f(17,8),f(15,17)]),
+    n(`α — сүйір бұрыш, cos α = 0,8. tg α мәнін табыңыз.`,null,0.75),
+    n(`α — сүйір бұрыш, sin α = 0,8. cos²α − 1 өрнегінің мәнін табыңыз.`,null,-0.64) ],
+  [ m(`α — сүйір бұрыш, sin α = ${f(7,25)}. cos α неге тең?`,null,f(24,25),[f(18,25),f(7,24),f(25,24)],
+      ['cos α = √(1 − sin²α) = √(1 − 49/625) = √(576/625) = 24/25.','Из основного тождества: cos α = √(1 − sin²α) = 24/25.']),
+    m(`α — сүйір бұрыш, cos α = ${f(20,29)}. sin α неге тең?`,null,f(21,29),[f(9,29),f(20,21),f(29,21)],
+      ['sin α = √(1 − cos²α) = √(1 − 400/841) = √(441/841) = 21/29.','sin α = √(1 − cos²α) = 21/29.']),
+    m(`α — сүйір бұрыш, sin α = 0,6. ctg α неге тең?`,null,f(4,3),[f(3,4),'0,8','0,48'],
+      ['cos α = √(1 − 0,36) = 0,8; ctg α = cos α : sin α = 0,8 : 0,6 = 4/3.','Находим cos α = 0,8, затем ctg α = cos α / sin α = 4/3.']),
+    m(`tg α = 0,25. ctg α неге тең?`,null,'4',['0,25','−4','0,75'],
+      ['tg α · ctg α = 1, сондықтан ctg α = 1 : 0,25 = 4.','Так как tg α · ctg α = 1, то ctg α = 1 / 0,25 = 4.']),
+    m(`α — сүйір бұрыш, tg α = ${f(5,12)}. cos α неге тең?`,null,f(12,13),[f(5,13),f(12,5),f(13,12)],
+      ['1 + tg²α = 1/cos²α: 1 + 25/144 = 169/144, cos²α = 144/169, cos α = 12/13.','По формуле 1 + tg²α = 1/cos²α получаем cos²α = 144/169, cos α = 12/13.']),
+    m(`${Q_TRI} AC = 15, BC = 8, AB = 17. tg A неге тең?`,tri({r:8/15,b:'15',a:'8',c:'17'}),f(8,15),[f(15,8),f(8,17),f(15,17)],
+      ['tg A = қарсы жатқан катет : іргелес катет = BC : AC = 8/15.','tg A = противолежащий катет / прилежащий = BC / AC = 8/15.']),
+    m(`Кез келген сүйір бұрыш α үшін қай теңдік дұрыс?`,null,`1 + tg²α = ${f(1,'cos²α')}`,[`1 + tg²α = ${f(1,'sin²α')}`,'1 − tg²α = cos²α','1 + tg²α = cos²α'],
+      ['sin²α + cos²α = 1 теңдігін cos²α-ға бөлеміз: tg²α + 1 = 1/cos²α.','Делим основное тождество на cos²α: tg²α + 1 = 1/cos²α.']),
+    m(`α — сүйір бұрыш, ctg α = ${f(12,5)}. sin α неге тең?`,null,f(5,13),[f(12,13),f(5,12),f(13,5)],
+      ['1 + ctg²α = 1/sin²α: 1 + 144/25 = 169/25, sin²α = 25/169, sin α = 5/13.','По формуле 1 + ctg²α = 1/sin²α: sin²α = 25/169, sin α = 5/13.']),
+    n(`α — сүйір бұрыш, cos α = 0,8. sin α мәнін табыңыз.`,null,0.6,
+      ['sin α = √(1 − 0,64) = √0,36 = 0,6.','sin α = √(1 − cos²α) = √0,36 = 0,6.']),
+    n(`α — сүйір бұрыш, sin α = 0,6. cos²α − 1 өрнегінің мәнін табыңыз.`,null,-0.64,
+      ['cos²α = 1 − sin²α = 1 − 0,36 = 0,64; cos²α − 1 = 0,64 − 1 = −0,64. (Немесе бірден: cos²α − 1 = −sin²α.)','cos²α = 0,64, значит cos²α − 1 = −0,64 (или сразу: cos²α − 1 = −sin²α).']) ]
+  ]},
+{ id:2, date:'04.12.2026', day:'жұма', title:'Негізгі тригонометриялық тепе-теңдіктер', code:'8.1.3.5',
+  goal:'бұрышты оның синусы, косинусы, тангенсі және котангенсінің белгілі мәні бойынша салу', th:TH.t2,
+  v:[
+  [ m(`${GRID4} Қай сәуле Ox осінің оң бағытымен tg α = ${f(1,3)} болатын α бұрышын жасайды?`,grid({A:[4,4],B:[6,2],C:[2,4],D:[4,3]}),'OB',['OA','OC','OD']),
+    m(`${GRID4} Қай сәуле Ox осінің оң бағытымен 45° бұрыш жасайды?`,grid({A:[5,2],B:[2,5],C:[4,4],D:[4,1]}),'OC',['OA','OB','OD']),
+    m(`tg α = ${f(3,4)} болатын α бұрышын салу үшін тікбұрышты үшбұрыштың катеттерін қалай алу керек?`,null,'α-ға қарсы жатқан катет 3, іргелес катет 4',['α-ға қарсы жатқан катет 4, іргелес катет 3','гипотенуза 4, катет 3','гипотенуза 3, катет 4']),
+    m(`sin α = ${f(2,3)} болатын α бұрышын салу үшін қандай тікбұрышты үшбұрыш салу керек?`,null,'гипотенузасы 3, α-ға қарсы жатқан катеті 2',['гипотенузасы 2, α-ға қарсы жатқан катеті 3','катеттері 2 және 3','гипотенузасы 3, α-ға іргелес катеті 2']),
+    m(`Суретте ∠A бұрышын салу үшін салынған тікбұрышты үшбұрыш берілген (∠C = 90°, AC = 4, AB = 5). ∠A бұрышы қай мән бойынша салынған?`,tri({r:3/4,b:'4',c:'5'}),`cos A = ${f(4,5)}`,[`sin A = ${f(4,5)}`,`tg A = ${f(4,5)}`,`ctg A = ${f(4,5)}`]),
+    m(`Торда M нүктесі берілген. OM кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. sin α неге тең?`,grid({M:[4,3]},{single:1}),f(3,5),[f(3,4),f(4,5),f(4,3)]),
+    m(`ctg α = 2 болатын α бұрышын салу үшін катеттерді қалай алу керек?`,null,'α-ға іргелес катет 2, қарсы жатқан катет 1',['α-ға іргелес катет 1, қарсы жатқан катет 2','гипотенуза 2, катет 1','екі катет те 2-ге тең']),
+    m(`Төмендегі мәндердің қайсысы бойынша сүйір бұрыш салуға болмайды?`,null,'cos α = 1,5',['sin α = 0,9','tg α = 5','ctg α = 0,2']),
+    n(`Торда P нүктесі берілген. OP кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. cos α мәнін табыңыз.`,grid({P:[6,8]},{single:1}),0.6),
+    n(`tg α = ${f(3,4)} болатын α бұрышын салғанда, іргелес катет 8 см етіп алынды. Гипотенузаның ұзындығы неше сантиметр?`,null,10) ],
+  [ m(`${GRID4} Қай сәуле Ox осінің оң бағытымен tg α = ${f(1,2)} болатын α бұрышын жасайды?`,grid({A:[2,6],B:[3,3],C:[6,2],D:[6,3]}),'OD',['OA','OB','OC']),
+    m(`${GRID4} Қай сәуле Ox осінің оң бағытымен tg α = 3 болатын α бұрышын жасайды?`,grid({A:[3,1],B:[1,3],C:[2,2],D:[2,3]}),'OB',['OA','OC','OD']),
+    m(`ctg α = ${f(5,2)} болатын α бұрышын салу үшін катеттерді қалай алу керек?`,null,'α-ға іргелес катет 5, қарсы жатқан катет 2',['α-ға іргелес катет 2, қарсы жатқан катет 5','гипотенуза 5, катет 2','гипотенуза 2, катет 5']),
+    m(`cos α = ${f(3,4)} болатын α бұрышын салу үшін қандай тікбұрышты үшбұрыш салу керек?`,null,'гипотенузасы 4, α-ға іргелес катеті 3',['гипотенузасы 3, α-ға іргелес катеті 4','катеттері 3 және 4','гипотенузасы 4, α-ға қарсы жатқан катеті 3']),
+    m(`Суретте ∠A бұрышын салу үшін салынған тікбұрышты үшбұрыш берілген (∠C = 90°, BC = 3, AB = 7). ∠A бұрышы қай мән бойынша салынған?`,tri({r:3/Math.sqrt(40),a:'3',c:'7'}),`sin A = ${f(3,7)}`,[`cos A = ${f(3,7)}`,`tg A = ${f(3,7)}`,`ctg A = ${f(3,7)}`]),
+    m(`Торда N нүктесі берілген. ON кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. cos α неге тең?`,grid({N:[3,4]},{single:1}),f(3,5),[f(4,5),f(3,4),f(4,3)]),
+    m(`tg α = 1 болатын сүйір бұрыш α неше градус?`,null,'45°',['30°','60°','90°']),
+    m(`Төмендегі мәндердің қайсысы бойынша сүйір бұрыш салуға болмайды?`,null,`sin α = ${f(4,3)}`,['cos α = 0,3','tg α = 7','ctg α = 0,1']),
+    n(`Торда K нүктесі берілген. OK кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. sin α мәнін табыңыз.`,grid({K:[8,6]},{single:1}),0.6),
+    n(`sin α = ${f(3,5)} болатын α бұрышын салғанда, гипотенуза 10 см етіп алынды. α-ға қарсы жатқан катет неше сантиметр?`,null,6) ],
+  [ m(`${GRID4} Қай сәуле Ox осінің оң бағытымен tg α = ${f(2,3)} болатын α бұрышын жасайды?`,grid({A:[2,3],B:[6,4],C:[4,4],D:[6,2]}),'OB',['OA','OC','OD'],
+      ['tg α = y : x. B(6; 4) нүктесі үшін tg α = 4/6 = 2/3. Қалғандары: A — 3/2, C — 1, D — 1/3.','tg α = y / x; для B(6; 4): 4/6 = 2/3. Остальные лучи: 3/2, 1, 1/3.']),
+    m(`${GRID4} Қай сәуле Ox осінің оң бағытымен tg α = ${f(1,4)} болатын α бұрышын жасайды?`,grid({A:[4,1],B:[1,4],C:[4,2],D:[2,2]}),'OA',['OB','OC','OD'],
+      ['A(4; 1): tg α = 1/4. B — 4, C — 1/2, D — 1.','Для A(4; 1): tg α = 1/4.']),
+    m(`tg α = ${f(5,3)} болатын α бұрышын салу үшін катеттерді қалай алу керек?`,null,'α-ға қарсы жатқан катет 5, іргелес катет 3',['α-ға қарсы жатқан катет 3, іргелес катет 5','гипотенуза 5, катет 3','гипотенуза 3, катет 5'],
+      ['tg α = қарсы жатқан катет : іргелес катет = 5 : 3. Тік бұрыштың қабырғаларына 3 және 5 бірлік өлшеп, ұштарын қосамыз; 3-ке іргелес бұрыш — α.','tg α = противолежащий / прилежащий = 5/3: откладываем катеты 3 и 5, угол при катете 3 — искомый.']),
+    m(`sin α = ${f(4,5)} болатын α бұрышын салу үшін қандай тікбұрышты үшбұрыш салу керек?`,null,'гипотенузасы 5, α-ға қарсы жатқан катеті 4',['гипотенузасы 4, α-ға қарсы жатқан катеті 5','катеттері 4 және 5','гипотенузасы 5, α-ға іргелес катеті 4'],
+      ['sin α = қарсы катет : гипотенуза. Катет 4-ті саламыз, оның ұшынан радиусы 5 доғамен екінші қабырғаны қиямыз; 4-ке қарсы бұрыш — α.','sin α = противолежащий катет / гипотенуза: катет 4, гипотенуза 5 (засечка циркулем).']),
+    m(`Суретте ∠A бұрышын салу үшін салынған тікбұрышты үшбұрыш берілген (∠C = 90°, AC = 2, BC = 5). ∠A бұрышы қай мән бойынша салынған?`,tri({r:5/2,b:'2',a:'5'}),`tg A = ${f(5,2)}`,[`sin A = ${f(5,2)}`,`cos A = ${f(2,5)}`,`ctg A = ${f(5,2)}`],
+      ['Екі катет белгілі: tg A = BC : AC = 5/2. (sin A = 5/2 болуы мүмкін емес, себебі sin A < 1.)','Известны два катета: tg A = BC / AC = 5/2.']),
+    m(`Торда L нүктесі берілген. OL кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. sin α неге тең?`,grid({L:[8,6]},{single:1}),f(3,5),[f(3,4),f(4,5),f(4,3)],
+      ['OL = √(8² + 6²) = 10; sin α = y : OL = 6/10 = 3/5.','OL = √(64 + 36) = 10; sin α = 6/10 = 3/5.']),
+    m(`sin α = ${f(1,2)} болатын сүйір бұрыш α неше градус?`,null,'30°',['45°','60°','90°'],
+      ['Катет гипотенузаның жартысына тең болса, оған қарсы бұрыш 30°.','Если катет равен половине гипотенузы, противолежащий угол равен 30°.']),
+    m(`Төмендегі мәндердің қайсысы бойынша сүйір бұрыш салуға болмайды?`,null,'cos α = 2',['sin α = 0,5','tg α = 10','ctg α = 0,01'],
+      ['Сүйір бұрыш үшін 0 < cos α < 1; катет гипотенузадан үлкен бола алмайды.','Для острого угла 0 < cos α < 1: катет не может быть больше гипотенузы.']),
+    n(`Торда T нүктесі берілген. OT кесіндісі мен Ox осінің оң бағыты арасындағы бұрыш α. tg α мәнін табыңыз.`,grid({T:[8,6]},{single:1}),0.75,
+      ['tg α = y : x = 6 : 8 = 0,75.','tg α = y / x = 6/8 = 0,75.']),
+    n(`cos α = 0,8 болатын α бұрышын салғанда, іргелес катет 4 см етіп алынды. Гипотенуза неше сантиметр?`,null,5,
+      ['cos α = іргелес катет : гипотенуза ⇒ c = 4 : 0,8 = 5 см.','cos α = прилежащий катет / гипотенуза ⇒ c = 4 / 0,8 = 5 см.']) ]
+  ]},
+{ id:3, date:'09.12.2026', day:'сәрсенбі', title:'Тікбұрышты үшбұрыштарды шешу', code:'8.1.3.6',
+  goal:'тікбұрышты үшбұрышты 30°, 45°, 60°-қа тең бұрыштардың синус, косинус, тангенс және котангенсінің мәндерін табу үшін қолдану', th:TH.t3,
+  v:[
+  [ m(`sin 30° неге тең?`,null,f(1,2),[SR3,SR2,'1']),
+    m(`cos 45° неге тең?`,null,SR2,[f(1,2),SR3,'1']),
+    m(`tg 60° неге тең?`,null,'√3',[S33,'1',f(1,2)]),
+    m(`${Q_TRI} ∠A = 30°, AB = 10. BC неге тең?`,tri({r:T30,c:'10',a:'?',A:'30°'}),'5',['5√3','10√3','20']),
+    m(`Өрнектің мәнін табыңыз: sin 30° + cos 60°.`,null,'1',[f(1,2),'√3','0']),
+    m(`ctg 45° неге тең?`,null,'1',['0',SR2,'√3']),
+    m(`cos α = ${f(1,2)} болатын сүйір бұрыш α неге тең?`,null,'60°',['30°','45°','90°']),
+    m(`Өрнектің мәнін табыңыз: 2 sin 45° · cos 45°.`,null,'1',['√2',f(1,2),'2']),
+    n(`Өрнектің мәнін табыңыз: 4 sin 30° + tg 45°.`,null,3),
+    n(`Өрнектің мәнін табыңыз: cos 60° − tg 45°.`,null,-0.5) ],
+  [ m(`cos 60° неге тең?`,null,f(1,2),[SR3,SR2,'0']),
+    m(`sin 45° неге тең?`,null,SR2,[f(1,2),SR3,'1']),
+    m(`tg 30° неге тең?`,null,S33,['√3','1',f(1,2)]),
+    m(`${Q_TRI} ∠A = 60°, AB = 12. AC неге тең?`,tri({r:T60,c:'12',b:'?',A:'60°'}),'6',['6√3','12√3','24']),
+    m(`Өрнектің мәнін табыңыз: sin 60° · cos 30°.`,null,f(3,4),[SR3,'1',f(1,2)]),
+    m(`ctg 60° неге тең?`,null,S33,['√3','1',f(1,2)]),
+    m(`tg α = √3 болатын сүйір бұрыш α неге тең?`,null,'60°',['30°','45°','90°']),
+    m(`Өрнектің мәнін табыңыз: tg 30° · tg 60°.`,null,'1',['3','√3',f(1,3)]),
+    n(`Өрнектің мәнін табыңыз: 6 cos 60° + ctg 45°.`,null,4),
+    n(`Өрнектің мәнін табыңыз: 2 sin 30° − 3 tg 45°.`,null,-2) ],
+  [ m(`sin 60° неге тең?`,null,SR3,[f(1,2),SR2,'√3'],['Кесте бойынша sin 60° = √3/2.','По таблице sin 60° = √3/2.']),
+    m(`cos 30° неге тең?`,null,SR3,[f(1,2),SR2,S33],['cos 30° = sin 60° = √3/2.','cos 30° = sin 60° = √3/2.']),
+    m(`ctg 30° неге тең?`,null,'√3',[S33,'1',f(1,2)],['ctg 30° = 1 : tg 30° = 1 : (√3/3) = √3.','ctg 30° = 1 / tg 30° = √3.']),
+    m(`${Q_TRI} ∠A = 30°, BC = 7. AB неге тең?`,tri({r:T30,a:'7',c:'?',A:'30°'}),'14',['7√3',f(7,2),'7√2'],
+      ['BC — 30° бұрышқа қарсы жатқан катет, ол гипотенузаның жартысы: AB = 2·BC = 14.','Катет против угла 30° равен половине гипотенузы: AB = 2·7 = 14.']),
+    m(`Өрнектің мәнін табыңыз: sin 45° · cos 45°.`,null,f(1,2),['1','√2',f(1,4)],['(√2/2)·(√2/2) = 2/4 = 1/2.','(√2/2)·(√2/2) = 1/2.']),
+    m(`tg 45° неге тең?`,null,'1',['0',SR2,'√3'],['45° бұрышы бар тікбұрышты үшбұрыштың катеттері тең, сондықтан tg 45° = 1.','Катеты равны, поэтому tg 45° = 1.']),
+    m(`sin α = ${SR2} болатын сүйір бұрыш α неге тең?`,null,'45°',['30°','60°','90°'],['Кестеден: sin 45° = √2/2.','По таблице sin 45° = √2/2.']),
+    m(`cos²30° неге тең?`,null,f(3,4),[SR3,f(1,4),f(3,2)],['cos²30° = (√3/2)² = 3/4.','cos²30° = (√3/2)² = 3/4.']),
+    n(`Өрнектің мәнін табыңыз: 2 sin 30° + 4 cos 60°.`,null,3,['2·½ + 4·½ = 1 + 2 = 3.','2·½ + 4·½ = 3.']),
+    n(`Өрнектің мәнін табыңыз: cos 60° − sin²45° − tg 45°.`,null,-1,['½ − (√2/2)² − 1 = ½ − ½ − 1 = −1.','½ − ½ − 1 = −1.']) ]
+  ]},
+{ id:4, date:'11.12.2026', day:'жұма', title:'Тікбұрышты үшбұрыштарды шешу', code:'8.1.3.7',
+  goal:'тікбұрышты үшбұрыштың элементтерін табу үшін 30°, 45°, 60°-қа тең бұрыштардың синус, косинус, тангенс және котангенсінің мәндерін қолдану', th:TH.t4,
+  v:[
+  [ m(`${Q_TRI} ∠A = 30°, AB = 16. BC неге тең?`,tri({r:T30,c:'16',a:'?',A:'30°'}),'8',['8√3','16√3','32']),
+    m(`${Q_TRI} ∠A = 30°, AB = 16. AC неге тең?`,tri({r:T30,c:'16',b:'?',A:'30°'}),'8√3',['8','16√3','8√2']),
+    m(`${Q_TRI} ∠A = 45°, AC = 7. BC неге тең?`,tri({r:1,b:'7',a:'?',A:'45°'}),'7',['7√2','14','7√3']),
+    m(`${Q_TRI} ∠A = 45°, AC = 5. AB неге тең?`,tri({r:1,b:'5',c:'?',A:'45°'}),'5√2',['5','10','5√3']),
+    m(`${Q_TRI} ∠A = 60°, AC = 4. BC неге тең?`,tri({r:T60,b:'4',a:'?',A:'60°'}),'4√3',['8','2','4√2']),
+    m(`${Q_TRI} ∠A = 60°, AC = 4. AB неге тең?`,tri({r:T60,b:'4',c:'?',A:'60°'}),'8',['2','4√3','4√2']),
+    m(`${Q_TRI} ∠B = 60°, BC = 3. AB неге тең?`,tri({r:Math.tan(Math.PI/6),a:'3',c:'?',B:'60°'}),'6',['3√3','3√2','1,5']),
+    m(`${Q_TRI} ∠A = 30°, BC = √3. AC неге тең?`,tri({r:T30,a:'√3',b:'?',A:'30°'}),'3',[S33,'2√3','1']),
+    n(`${Q_TRI} ∠A = 30°, BC = 9. AB-ны табыңыз.`,tri({r:T30,a:'9',c:'?',A:'30°'}),18),
+    n(`${Q_TRI} ∠A = 45°, AB = 6√2. AC-ны табыңыз.`,tri({r:1,c:'6√2',b:'?',A:'45°'}),6) ],
+  [ m(`${Q_TRI} ∠A = 30°, AB = 20. BC неге тең?`,tri({r:T30,c:'20',a:'?',A:'30°'}),'10',['10√3','20√3','40']),
+    m(`${Q_TRI} ∠A = 30°, AB = 20. AC неге тең?`,tri({r:T30,c:'20',b:'?',A:'30°'}),'10√3',['10','20√3','10√2']),
+    m(`${Q_TRI} ∠A = 45°, BC = 9. AC неге тең?`,tri({r:1,a:'9',b:'?',A:'45°'}),'9',['9√2','18','9√3']),
+    m(`${Q_TRI} ∠A = 45°, AC = 3. AB неге тең?`,tri({r:1,b:'3',c:'?',A:'45°'}),'3√2',['3','6','3√3']),
+    m(`${Q_TRI} ∠A = 60°, AC = 5. BC неге тең?`,tri({r:T60,b:'5',a:'?',A:'60°'}),'5√3',['10','2,5','5√2']),
+    m(`${Q_TRI} ∠A = 60°, AB = 14. AC неге тең?`,tri({r:T60,c:'14',b:'?',A:'60°'}),'7',['7√3','14√3','28']),
+    m(`${Q_TRI} ∠B = 30°, AB = 10. AC неге тең?`,tri({r:T60,c:'10',b:'?',B:'30°'}),'5',['5√3','10√3','20']),
+    m(`${Q_TRI} ∠A = 60°, BC = 3√3. AC неге тең?`,tri({r:T60,a:'3√3',b:'?',A:'60°'}),'3',['9','√3','6']),
+    n(`${Q_TRI} ∠A = 30°, BC = 12. AB-ны табыңыз.`,tri({r:T30,a:'12',c:'?',A:'30°'}),24),
+    n(`${Q_TRI} ∠A = 60°, AC = 11. AB-ны табыңыз.`,tri({r:T60,b:'11',c:'?',A:'60°'}),22) ],
+  [ m(`${Q_TRI} ∠A = 30°, AB = 12. BC неге тең?`,tri({r:T30,c:'12',a:'?',A:'30°'}),'6',['6√3','12√3','24'],
+      ['BC = AB · sin 30° = 12 · ½ = 6 (30°-қа қарсы катет — гипотенузаның жартысы).','BC = AB · sin 30° = 6.']),
+    m(`${Q_TRI} ∠A = 30°, AB = 12. AC неге тең?`,tri({r:T30,c:'12',b:'?',A:'30°'}),'6√3',['6','12√3','6√2'],
+      ['AC = AB · cos 30° = 12 · √3/2 = 6√3.','AC = AB · cos 30° = 6√3.']),
+    m(`${Q_TRI} ∠A = 45°, AC = 8. BC неге тең?`,tri({r:1,b:'8',a:'?',A:'45°'}),'8',['8√2','16','4'],
+      ['∠B = 90° − 45° = 45°, үшбұрыш теңбүйірлі: BC = AC = 8 (немесе BC = AC · tg 45° = 8).','∠B = 45°, треугольник равнобедренный: BC = AC = 8.']),
+    m(`${Q_TRI} ∠A = 45°, BC = 4. AB неге тең?`,tri({r:1,a:'4',c:'?',A:'45°'}),'4√2',['4','8','2√2'],
+      ['AB = BC : sin 45° = 4 : (√2/2) = 8/√2 = 4√2.','AB = BC / sin 45° = 4√2.']),
+    m(`${Q_TRI} ∠A = 60°, AC = 6. BC неге тең?`,tri({r:T60,b:'6',a:'?',A:'60°'}),'6√3',['12','3','2√3'],
+      ['BC = AC · tg 60° = 6√3.','BC = AC · tg 60° = 6√3.']),
+    m(`${Q_TRI} ∠A = 60°, AB = 18. AC неге тең?`,tri({r:T60,c:'18',b:'?',A:'60°'}),'9',['9√3','18√3','36'],
+      ['AC = AB · cos 60° = 18 · ½ = 9.','AC = AB · cos 60° = 9.']),
+    m(`${Q_TRI} ∠B = 60°, BC = 5. AB неге тең?`,tri({r:T30,a:'5',c:'?',B:'60°'}),'10',['5√3','2,5','5√2'],
+      ['cos B = BC : AB ⇒ AB = 5 : cos 60° = 5 : ½ = 10.','cos B = BC / AB ⇒ AB = 5 / ½ = 10.']),
+    m(`${Q_TRI} ∠A = 30°, BC = 2√3. AC неге тең?`,tri({r:T30,a:'2√3',b:'?',A:'30°'}),'6',['2','4√3','3'],
+      ['AC = BC · ctg 30° = 2√3 · √3 = 6.','AC = BC · ctg 30° = 2√3 · √3 = 6.']),
+    n(`${Q_TRI} ∠A = 45°, AC = 13. BC-ны табыңыз.`,tri({r:1,b:'13',a:'?',A:'45°'}),13,['BC = AC · tg 45° = 13 · 1 = 13.','BC = AC · tg 45° = 13.']),
+    n(`${Q_TRI} ∠A = 30°, AC = 5√3. AB-ны табыңыз.`,tri({r:T30,b:'5√3',c:'?',A:'30°'}),10,['AB = AC : cos 30° = 5√3 : (√3/2) = 10.','AB = AC / cos 30° = 10.']) ]
+  ]},
+{ id:5, date:'18.12.2026', day:'жұма', title:'Тікбұрышты үшбұрыштарды шешу', code:'8.1.3.8',
+  goal:'берілген екі элементі бойынша тікбұрышты үшбұрыштың бұрыштары мен қабырғаларын табу', th:TH.t5,
+  v:[
+  [ m(`${Q_TRI} AC = 6, BC = 8. AB неге тең?`,tri({r:8/6,b:'6',a:'8',c:'?'}),'10',['14','√28','12']),
+    m(`${Q_TRI} AB = 13, AC = 12. BC неге тең?`,tri({r:5/12,b:'12',c:'13',a:'?'}),'5',['1','√313','25']),
+    m(`${Q_TRI} AC = BC = 4. ∠A неге тең?`,tri({r:1,b:'4',a:'4',A:'?'}),'45°',['30°','60°','90°']),
+    m(`${Q_TRI} AB = 10, BC = 5. ∠A неге тең?`,tri({r:T30,c:'10',a:'5',A:'?'}),'30°',['45°','60°','15°']),
+    m(`${Q_TRI} AC = 3, BC = 3√3. ∠A неге тең?`,tri({r:T60,b:'3',a:'3√3',A:'?'}),'60°',['30°','45°','90°']),
+    m(`${Q_TRI} ∠A = 30°, AC = 6√3. AB неге тең?`,tri({r:T30,b:'6√3',c:'?',A:'30°'}),'12',['6','9','18']),
+    m(`${Q_TRI} AB = 10, ∠A = 40°. BC неге тең?`,tri({r:Math.tan(40*Math.PI/180),c:'10',a:'?',A:'40°'}),'10 sin 40°',['10 cos 40°','10 tg 40°',`${f(10,'sin 40°')}`]),
+    m(`${Q_TRI} AC = 7, ∠A = 25°. BC неге тең?`,tri({r:Math.tan(25*Math.PI/180),b:'7',a:'?',A:'25°'}),'7 tg 25°',['7 sin 25°','7 cos 25°',`${f(7,'tg 25°')}`]),
+    n(`Тікбұрышты үшбұрыштың катеттері 9 және 12. Гипотенузасын табыңыз.`,tri({r:12/9,b:'9',a:'12',c:'?'}),15),
+    n(`${Q_TRI} ∠A = 60°. ∠B бұрышын табыңыз (градуспен).`,tri({r:T60,A:'60°',B:'?'}),30) ],
+  [ m(`${Q_TRI} AC = 5, BC = 12. AB неге тең?`,tri({r:12/5,b:'5',a:'12',c:'?'}),'13',['17','√119','7']),
+    m(`${Q_TRI} AB = 17, BC = 8. AC неге тең?`,tri({r:8/15,c:'17',a:'8',b:'?'}),'15',['9','25','√353']),
+    m(`${Q_TRI} AB = 12, AC = 6. ∠A неге тең?`,tri({r:T60,c:'12',b:'6',A:'?'}),'60°',['30°','45°','90°']),
+    m(`${Q_TRI} AC = 5, BC = 5. ∠B неге тең?`,tri({r:1,b:'5',a:'5',B:'?'}),'45°',['30°','60°','90°']),
+    m(`${Q_TRI} BC = 2, AC = 2√3. ∠A неге тең?`,tri({r:T30,a:'2',b:'2√3',A:'?'}),'30°',['45°','60°','90°']),
+    m(`${Q_TRI} ∠A = 60°, BC = 4√3. AB неге тең?`,tri({r:T60,a:'4√3',c:'?',A:'60°'}),'8',['4','6','12']),
+    m(`${Q_TRI} AB = 15, ∠A = 35°. AC неге тең?`,tri({r:Math.tan(35*Math.PI/180),c:'15',b:'?',A:'35°'}),'15 cos 35°',['15 sin 35°','15 tg 35°',`${f(15,'cos 35°')}`]),
+    m(`${Q_TRI} BC = 6, ∠A = 20°. AC неге тең?`,tri({r:Math.tan(20*Math.PI/180),a:'6',b:'?',A:'20°'}),`${f(6,'tg 20°')}`,['6 tg 20°','6 sin 20°','6 cos 20°']),
+    n(`Тікбұрышты үшбұрыштың катеттері 8 және 15. Гипотенузасын табыңыз.`,tri({r:15/8,b:'8',a:'15',c:'?'}),17),
+    n(`${Q_TRI} ∠A = 37°. ∠B бұрышын табыңыз (градуспен).`,tri({r:Math.tan(37*Math.PI/180),A:'37°',B:'?'}),53) ],
+  [ m(`${Q_TRI} AC = 7, BC = 24. AB неге тең?`,tri({r:24/7,b:'7',a:'24',c:'?'}),'25',['31','√527','17'],
+      ['Пифагор теоремасы: AB = √(7² + 24²) = √(49 + 576) = √625 = 25.','По теореме Пифагора AB = √625 = 25.']),
+    m(`${Q_TRI} AB = 10, AC = 8. BC неге тең?`,tri({r:6/8,c:'10',b:'8',a:'?'}),'6',['2','√164','18'],
+      ['BC = √(AB² − AC²) = √(100 − 64) = √36 = 6.','BC = √(100 − 64) = 6.']),
+    m(`${Q_TRI} AB = 6√2, AC = 6. ∠A неге тең?`,tri({r:1,c:'6√2',b:'6',A:'?'}),'45°',['30°','60°','90°'],
+      ['cos A = AC : AB = 6 : 6√2 = √2/2 ⇒ ∠A = 45°.','cos A = 6 / (6√2) = √2/2 ⇒ ∠A = 45°.']),
+    m(`${Q_TRI} BC = 4, AB = 8. ∠A неге тең?`,tri({r:T30,a:'4',c:'8',A:'?'}),'30°',['45°','60°','90°'],
+      ['sin A = BC : AB = 4/8 = ½ ⇒ ∠A = 30°.','sin A = 4/8 = ½ ⇒ ∠A = 30°.']),
+    m(`${Q_TRI} AC = √3, BC = 3. ∠A неге тең?`,tri({r:T60,b:'√3',a:'3',A:'?'}),'60°',['30°','45°','90°'],
+      ['tg A = BC : AC = 3 : √3 = √3 ⇒ ∠A = 60°.','tg A = 3 / √3 = √3 ⇒ ∠A = 60°.']),
+    m(`${Q_TRI} ∠A = 45°, AC = 5. AB неге тең?`,tri({r:1,b:'5',c:'?',A:'45°'}),'5√2',['5','10','5√3'],
+      ['AB = AC : cos 45° = 5 : (√2/2) = 5√2.','AB = AC / cos 45° = 5√2.']),
+    m(`${Q_TRI} AB = 20, ∠B = 50°. AC неге тең?`,tri({r:Math.tan(40*Math.PI/180),c:'20',b:'?',B:'50°'}),'20 sin 50°',['20 cos 50°','20 tg 50°',`${f(20,'sin 50°')}`],
+      ['AC — ∠B-ға қарсы жатқан катет: AC = AB · sin B = 20 sin 50°.','AC — катет против угла B: AC = AB · sin B = 20 sin 50°.']),
+    m(`${Q_TRI} AC = 9, ∠A = 55°. AB неге тең?`,tri({r:Math.tan(55*Math.PI/180),b:'9',c:'?',A:'55°'}),`${f(9,'cos 55°')}`,['9 cos 55°','9 sin 55°',`${f(9,'sin 55°')}`],
+      ['cos A = AC : AB ⇒ AB = AC : cos A = 9/cos 55°.','cos A = AC / AB ⇒ AB = 9 / cos 55°.']),
+    n(`${Q_TRI} AB = 26, AC = 24. BC-ны табыңыз.`,tri({r:10/24,c:'26',b:'24',a:'?'}),10,
+      ['BC = √(26² − 24²) = √(676 − 576) = √100 = 10.','BC = √(676 − 576) = 10.']),
+    n(`${Q_TRI} ∠A = 28°. ∠B бұрышын табыңыз (градуспен).`,tri({r:Math.tan(28*Math.PI/180),A:'28°',B:'?'}),62,
+      ['∠A + ∠B = 90° ⇒ ∠B = 90° − 28° = 62°.','Сумма острых углов 90°: ∠B = 62°.']) ]
+  ]},
+{ id:6, date:'25.12.2026', day:'жұма', title:'Тікбұрышты үшбұрыштарды шешу', code:'8.1.3.7; 8.1.3.8',
+  goal:'30°, 45°, 60° бұрыштарының тригонометриялық мәндерін қолдану; берілген екі элементі бойынша тікбұрышты үшбұрыштың бұрыштары мен қабырғаларын табу', th:TH.t6,
+  v:[
+  [ m(`${Q_TRI} ∠A = 30°, AB = 18. BC неге тең?`,tri({r:T30,c:'18',a:'?',A:'30°'}),'9',['9√3','18√3','36']),
+    m(`${Q_TRI} AC = 6√3, BC = 6. ∠A неге тең?`,tri({r:T30,b:'6√3',a:'6',A:'?'}),'30°',['45°','60°','90°']),
+    m(`ABCD тіктөртбұрышында AC = 10, ∠CAD = 30°. CD қабырғасы неге тең?`,rect({r:T30,d:'10',ang:'30°'}),'5',['5√3','10√3','20']),
+    m(`ABC теңбүйірлі үшбұрышында AB = BC = 8, ∠A = 30°, BH — биіктік. BH неге тең?`,iso({r:T30,ab:'8',bc:'8',ang:'30°'}),'4',['4√3','8√3','2']),
+    m(`Тікбұрышты үшбұрыштың катеттері 3 және 4. Кіші сүйір бұрыштың синусы неге тең?`,tri({r:3/4,b:'4',a:'3'}),f(3,5),[f(4,5),f(3,4),f(4,3)]),
+    m(`${Q_TRI} ∠A = 60°, AC = 5. Үшбұрыштың периметрі неге тең?`,tri({r:T60,b:'5',A:'60°'}),'15 + 5√3',['10 + 5√3','15 + 5√2','20']),
+    m(`${Q_TRI} AC = BC = 6. AB неге тең?`,tri({r:1,b:'6',a:'6',c:'?'}),'6√2',['12','6√3','6']),
+    m(`${Q_TRI} ∠A = 30°, AC = 4√3. Үшбұрыштың ауданы неге тең?`,tri({r:T30,b:'4√3',A:'30°'}),'8√3',['16√3','8','24']),
+    n(`ABCD тіктөртбұрышында AC = 12, ∠CAD = 60°. AD қабырғасын табыңыз.`,rect({r:T60,d:'12',ang:'60°'}),6),
+    n(`Тікбұрышты үшбұрыштың катеттері 15 және 20. Гипотенузасын табыңыз.`,tri({r:15/20,b:'20',a:'15',c:'?'}),25) ],
+  [ m(`${Q_TRI} ∠A = 30°, AB = 22. BC неге тең?`,tri({r:T30,c:'22',a:'?',A:'30°'}),'11',['11√3','22√3','44']),
+    m(`${Q_TRI} AB = 10, AC = 5. ∠A неге тең?`,tri({r:T60,c:'10',b:'5',A:'?'}),'60°',['30°','45°','90°']),
+    m(`ABCD тіктөртбұрышында AC = 16, ∠CAD = 60°. CD қабырғасы неге тең?`,rect({r:T60,d:'16',ang:'60°'}),'8√3',['8','16√3','32']),
+    m(`ABC теңбүйірлі үшбұрышында AB = BC, ∠A = 45°, BH = 6 — биіктік. AC табаны неге тең?`,iso({r:1,bh:'6',ang:'45°'}),'12',['6','6√2','12√2']),
+    m(`Тікбұрышты үшбұрыштың катеттері 6 және 8. Үлкен сүйір бұрыштың синусы неге тең?`,tri({r:8/6,b:'6',a:'8'}),f(4,5),[f(3,5),f(3,4),f(4,3)]),
+    m(`${Q_TRI} ∠A = 30°, BC = 4. Үшбұрыштың периметрі неге тең?`,tri({r:T30,a:'4',A:'30°'}),'12 + 4√3',['8 + 4√3','12 + 4√2','16']),
+    m(`${Q_TRI} ∠A = 45°, AB = 10. AC неге тең?`,tri({r:1,c:'10',b:'?',A:'45°'}),'5√2',['5','10√2','5√3']),
+    m(`${Q_TRI} ∠A = 60°, AC = 2. Үшбұрыштың ауданы неге тең?`,tri({r:T60,b:'2',A:'60°'}),'2√3',['4√3','√3','4']),
+    n(`ABCD тіктөртбұрышында AC = 20, ∠CAD = 30°. CD қабырғасын табыңыз.`,rect({r:T30,d:'20',ang:'30°'}),10),
+    n(`Тікбұрышты үшбұрыштың катеттері 12 және 16. Гипотенузасын табыңыз.`,tri({r:12/16,b:'16',a:'12',c:'?'}),20) ],
+  [ m(`${Q_TRI} ∠A = 30°, AB = 26. BC неге тең?`,tri({r:T30,c:'26',a:'?',A:'30°'}),'13',['13√3','26√3','52'],
+      ['30°-қа қарсы жатқан катет гипотенузаның жартысы: BC = 26 : 2 = 13.','Катет против 30° равен половине гипотенузы: BC = 13.']),
+    m(`${Q_TRI} AC = 7, BC = 7√3. ∠A неге тең?`,tri({r:T60,b:'7',a:'7√3',A:'?'}),'60°',['30°','45°','90°'],
+      ['tg A = BC : AC = 7√3 : 7 = √3 ⇒ ∠A = 60°.','tg A = √3 ⇒ ∠A = 60°.']),
+    m(`ABCD тіктөртбұрышында AC = 8, ∠CAD = 30°. AD қабырғасы неге тең?`,rect({r:T30,d:'8',ang:'30°'}),'4√3',['4','8√3','16'],
+      ['ACD үшбұрышында ∠D = 90°: AD = AC · cos 30° = 8 · √3/2 = 4√3.','В треугольнике ACD ∠D = 90°: AD = AC · cos 30° = 4√3.']),
+    m(`ABC теңбүйірлі үшбұрышында AB = BC = 12, ∠A = 30°, BH — биіктік. BH неге тең?`,iso({r:T30,ab:'12',bc:'12',ang:'30°'}),'6',['6√3','12√3','3'],
+      ['ABH тікбұрышты үшбұрышында BH — 30°-қа қарсы катет: BH = AB · sin 30° = 6.','В треугольнике ABH: BH = AB · sin 30° = 6.']),
+    m(`Тікбұрышты үшбұрыштың катеттері 5 және 12. Ұзындығы 5-ке тең катетке қарсы жатқан бұрыштың косинусы неге тең?`,tri({r:5/12,b:'12',a:'5'}),f(12,13),[f(5,13),f(5,12),f(12,5)],
+      ['Гипотенуза √(25 + 144) = 13. 5-ке қарсы бұрышқа 12 іргелес: cos = 12/13.','Гипотенуза 13; прилежащий катет 12: cos = 12/13.']),
+    m(`${Q_TRI} ∠A = 60°, AC = 3. Үшбұрыштың периметрі неге тең?`,tri({r:T60,b:'3',A:'60°'}),'9 + 3√3',['6 + 3√3','9 + 3√2','12'],
+      ['BC = AC · tg 60° = 3√3; AB = AC : cos 60° = 6; P = 3 + 3√3 + 6 = 9 + 3√3.','BC = 3√3, AB = 6, P = 9 + 3√3.']),
+    m(`${Q_TRI} ∠A = 45°, BC = 9. AB неге тең?`,tri({r:1,a:'9',c:'?',A:'45°'}),'9√2',['9','18','9√3'],
+      ['AB = BC : sin 45° = 9 : (√2/2) = 9√2.','AB = BC / sin 45° = 9√2.']),
+    m(`${Q_TRI} ∠A = 30°, BC = 6. Үшбұрыштың ауданы неге тең?`,tri({r:T30,a:'6',A:'30°'}),'18√3',['36√3','18','9√3'],
+      ['AC = BC · ctg 30° = 6√3; S = ½ · AC · BC = ½ · 6√3 · 6 = 18√3.','AC = 6√3, S = ½ · 6√3 · 6 = 18√3.']),
+    n(`ABCD тіктөртбұрышында AC = 14, ∠CAD = 60°. AD қабырғасын табыңыз.`,rect({r:T60,d:'14',ang:'60°'}),7,
+      ['AD = AC · cos 60° = 14 · ½ = 7.','AD = AC · cos 60° = 7.']),
+    n(`Тікбұрышты үшбұрыштың катеттері 9 және 40. Гипотенузасын табыңыз.`,tri({r:9/40,b:'40',a:'9',c:'?'}),41,
+      ['c = √(81 + 1600) = √1681 = 41.','c = √1681 = 41.']) ]
+  ]}
+];
+
+/* жауап нұсқаларының ретін бекіту (дұрыс жауап әртүрлі орында) */
+TOPICS.forEach((tp,ti)=>tp.v.forEach((qs,vi)=>qs.forEach((q,qi)=>{
+  if(q.t!=='mc') return;
+  let h=(ti*131+vi*57+qi*29+7)>>>0; h=(h*1103515245+12345)>>>0; h=(h^(h>>>13))>>>0; const pos=(h>>>5)%4; const o=q.wrong.slice(); o.splice(pos,0,q.correct);
+  q.opts=o; q.ans=pos;
+})));
+
+/* ================= УАҚЫТ / ҚОЛЖЕТІМДІЛІК ================= */
+let timeOffset=0, serverTimeOk=false;
+const nowMs=()=>Date.now()+timeOffset;
+function openMs(date){ const [d,mo,y]=date.split('.').map(Number); return Date.UTC(y,mo-1,d,OPEN_HOUR_LOCAL-TZ_OFFSET_H,0,0); }
+function isOpen(tp){ return isTeacher() || nowMs()>=openMs(tp.date); }
+const scriptReady=()=>/^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
+async function syncTime(){
+  if(!scriptReady()) return;
+  try{
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),5000);
+    const t0=Date.now(); const r=await fetch(SCRIPT_URL+'?action=time',{signal:ctl.signal}); clearTimeout(tm);
+    const j=await r.json(); const t1=Date.now();
+    if(j && j.now){ timeOffset=j.now-(t0+t1)/2; serverTimeOk=true; }
+  }catch(e){}
+}
+function isTeacher(){ try{return sessionStorage.getItem('t_mode')==='1';}catch(e){return window._t===1;} }
+function setTeacher(v){ try{v?sessionStorage.setItem('t_mode','1'):sessionStorage.removeItem('t_mode');}catch(e){} window._t=v?1:0; }
+
+/* ================= КӨРІНІСТЕР ================= */
+const app=document.getElementById('app'), modalEl=document.getElementById('modal');
+function headerHTML(){
+  return `<header class="top"><div class="school">${SCHOOL}</div>
+  <div class="teacher">Математика пәнінің мұғалімі — ${TEACHER}</div>
+  <h1>${SUBJECT}, 8Ә сынып</h1><div class="sub">«Негізгі тригонометриялық тепе-теңдіктер» және «Тікбұрышты үшбұрыштарды шешу» тақырыптары бойынша тестер</div></header>`;
+}
+function home(){
+  stopQuiz();
+  let h=headerHTML()+`<div class="wrap"><div class="bar">
+    <div>${isTeacher()?'<span class="badge">Мұғалім режимі</span>':'<span class="hint">Тест сабақ күні сағат 08:00-де ашылады.</span>'}</div>
+    <div class="noprint">${isTeacher()?'<button class="btn ghost small" onclick="setTeacher(0);home()">Мұғалім режимінен шығу</button>':'<button class="btn ghost small" onclick="askPass()">Мұғалімге кіру</button>'}</div></div>
+    <div class="grid">`;
+  TOPICS.forEach(tp=>{
+    const open=isOpen(tp), realOpen=nowMs()>=openMs(tp.date);
+    h+=`<div class="rowlabel">${tp.date} · ${tp.day}</div>
+    <div class="card"><div class="kind">Тест · 1-нұсқа, 2-нұсқа</div>
+      <div class="date">${tp.date}</div><div class="topic">${tp.title}</div>
+      <div class="goal">${tp.code} — ${tp.goal}</div>
+      <div class="status ${realOpen?'open':'closed'}">${realOpen?'Тест ашық':'Тест '+tp.date+', сағат 08:00-де ашылады'}${(!realOpen&&isTeacher())?' (мұғалім үшін ашық)':''}</div>
+      <div class="act"><button class="btn" ${open?'':'disabled'} onclick="startScreen(${tp.id})">${open?'Тестті бастау':'Әлі жабық'}</button></div></div>
+    <div class="card teach"><div class="kind">Мұғалімге · 3-нұсқа · талдау</div>
+      <div class="date">${tp.date}</div><div class="topic">${tp.title}</div>
+      <div class="goal">Сабақта оқушылармен талдауға арналған: қысқаша теория (орыс тіліне аудармасымен) және 10 тапсырманың шешуі.</div>
+      <div class="act"><button class="btn ghost" onclick="${isTeacher()?`razbor(${tp.id})`:`askPass(()=>razbor(${tp.id}))`}">${isTeacher()?'Талдауды ашу':'Құпиясөзбен ашу'}</button></div></div>`;
+  });
+  h+=`</div><div class="foot">${SCHOOL} · ${TEACHER}${scriptReady()?'':' · <span class="err">Apps Script URL әлі қойылмаған</span>'}</div></div>`;
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function askPass(after){
+  modalEl.innerHTML=`<div class="modal"><div class="box n"><h3>Мұғалімге кіру</h3>
+  <p class="hint">Құпиясөзді енгізіңіз. Мұғалім режимінде барлық тест мерзімінен тыс ашылады, нәтижелер кестеге «Мұғалім» белгісімен жіберіледі.</p>
+  <input class="t" type="password" id="pw" autocomplete="off" placeholder="Құпиясөз">
+  <div class="err" id="pwerr"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+  <button class="btn ghost" onclick="closeModal()">Болдырмау</button><button class="btn" id="pwok">Кіру</button></div></div></div>`;
+  const go=()=>{ if(document.getElementById('pw').value.trim()===TEACHER_PASSWORD){ setTeacher(1); closeModal(); after?after():home(); } else document.getElementById('pwerr').textContent='Құпиясөз қате.'; };
+  document.getElementById('pwok').onclick=go;
+  document.getElementById('pw').onkeydown=e=>{ if(e.key==='Enter') go(); };
+  document.getElementById('pw').focus();
+}
+function closeModal(){ modalEl.innerHTML=''; }
+
+/* ---------- Бастапқы терезе ---------- */
+function startScreen(id){
+  const tp=TOPICS.find(t=>t.id===id); if(!isOpen(tp)){ home(); return; }
+  app.innerHTML=headerHTML()+`<div class="panel">
+   <h2>Тақырып бойынша тест: «${tp.title}»</h2>
+   <div class="meta">Пәні: ${SUBJECT} · ${tp.date} · Оқу мақсаты: ${tp.code}<br>Математика пәнінің мұғалімі — ${TEACHER}</div>
+   <label class="f" for="fi">Тегі және аты (ФИ)</label><input class="t" id="fi" autocomplete="off" placeholder="Введите ФИ">
+   <label class="f" for="cls">Сынып</label><select class="t" id="cls"><option value="">— таңдаңыз —</option>${CLASSES.map(c=>`<option>${c}</option>`).join('')}</select>
+   <label class="f" for="var">Нұсқа</label><select class="t" id="var"><option value="">— таңдаңыз —</option><option value="1">1-нұсқа</option><option value="2">2-нұсқа</option></select>
+   <div class="rules"><b>Ережелер:</b><ul>
+    <li>10 сұрақ: 8 сұрақта бір дұрыс жауапты таңдайсыз, 2 сұрақта жауапты сан түрінде енгізесіз.</li>
+    <li>Әр сұраққа 2 мин 30 с беріледі. Уақыт біткенде келесі сұраққа автоматты түрде өтеді.</li>
+    <li>Әр дұрыс жауап — 1 балл, барлығы 10 балл. Алдыңғы сұраққа қайту жоқ.</li>
+    <li>Тест кезінде бетті жасыруға немесе басқа қосымшаға ауысуға болмайды — бұл жағдайда баға 1 балға төмендетіледі.</li></ul></div>
+   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+   <button class="btn ghost" onclick="home()">← Басты бет</button><button class="btn" id="go" disabled>Әрі қарай →</button></div></div>`;
+  const fi=document.getElementById('fi'), cl=document.getElementById('cls'), va=document.getElementById('var'), go=document.getElementById('go');
+  const chk=()=>{ go.disabled=!(fi.value.trim().split(/\s+/).filter(Boolean).length>=2 && cl.value && va.value); };
+  [fi,cl,va].forEach(e=>{e.oninput=chk;e.onchange=chk;});
+  go.onclick=()=>beginQuiz(tp, fi.value.trim().replace(/\s+/g,' '), cl.value, +va.value);
+}
+
+/* ---------- Тест ---------- */
+let S=null;
+function beginQuiz(tp,fi,cls,variant){
+  const key=`att_${tp.id}_${fi.toLowerCase()}`; let att=1; try{att=(+localStorage.getItem(key)||0)+1; localStorage.setItem(key,att);}catch(e){}
+  S={tp,fi,cls,variant,qs:tp.v[variant-1],qi:0,ans:Array(10).fill(null),switches:0,start:Date.now(),left:Q_TIME,timer:null,localAtt:att,active:true,hiddenAt:0};
+  showQ();
+}
+function showQ(){
+  const q=S.qs[S.qi], last=S.qi===9;
+  let body='';
+  if(q.t==='mc'){
+    body=`<div class="opts">${q.opts.map((o,i)=>`<div class="opt ${S.ans[S.qi]===i?'sel':''}" data-i="${i}" role="button" tabindex="0"><span class="L">${'ABCD'[i]})</span><span>${o}</span></div>`).join('')}</div>`;
+  } else {
+    body=`<div class="num"><input id="numin" type="text" inputmode="decimal" autocomplete="off" placeholder="Жауапты енгізіңіз" value="${S.ans[S.qi]!==null?esc(S.ans[S.qi]):''}">
+      <button type="button" class="btn ghost" id="minus">( − ) минус таңбасы</button>
+      <div class="hint">Бөлшек жауапты ондық бөлшек түрінде жазыңыз (үтір немесе нүкте: 0,5). Теріс сан үшін «минус» батырмасын басыңыз.</div></div>`;
+  }
+  app.innerHTML=`<div class="panel">
+   <div class="qhead"><div><b>${S.fi}</b> · ${S.cls} · ${S.variant}-нұсқа</div><div>Сұрақ <b>${S.qi+1}</b> / 10</div><div class="timer" id="tm">2:30</div></div>
+   <div class="prog"><div style="width:${S.qi*10}%"></div></div>
+   <div class="qtext"><b>${S.qi+1}.</b> ${q.q}${q.t==='num'?' <span class="hint">(жауапты сан түрінде енгізіңіз)</span>':''}</div>
+   ${q.fig?`<div class="fig">${q.fig}</div>`:''}
+   ${body}
+   <div class="nav"><button class="btn" id="next">${last?'Тестті аяқтау':'Келесі сұрақ →'}</button></div></div>`;
+  if(q.t==='mc'){
+    app.querySelectorAll('.opt').forEach(el=>{ const pick=()=>{ S.ans[S.qi]=+el.dataset.i; app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); };
+      el.onclick=pick; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} }; });
+  } else {
+    const inp=document.getElementById('numin');
+    inp.oninput=()=>{ inp.value=inp.value.replace(/[^0-9.,\-−]/g,''); S.ans[S.qi]=inp.value; };
+    document.getElementById('minus').onclick=()=>{ let v=inp.value.replace('−','-'); v=v.startsWith('-')?v.slice(1):'-'+v; inp.value=v; S.ans[S.qi]=v; inp.focus(); };
+  }
+  document.getElementById('next').onclick=()=>{ if(last) confirmFinish(); else nextQ(); };
+  S.left=Q_TIME; tick(); clearInterval(S.timer); S.timer=setInterval(()=>{ S.left--; tick(); if(S.left<=0){ clearInterval(S.timer); closeModal(); if(S.qi<9) nextQ(); else finish(); } },1000);
+  window.scrollTo(0,0);
+}
+function tick(){ const el=document.getElementById('tm'); if(!el) return; const l=Math.max(0,S.left); el.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`; el.classList.toggle('low',l<=30); }
+function nextQ(){ clearInterval(S.timer); S.qi++; showQ(); }
+function confirmFinish(){
+  const empty=S.ans.filter(a=>a===null||a==='').length;
+  modalEl.innerHTML=`<div class="modal"><div class="box n"><h3>Тестті аяқтау</h3><p>${empty?`Жауап берілмеген сұрақтар: <b>${empty}</b>. `:''}Тестті аяқтап, нәтижені жіберуге сенімдісіз бе?</p>
+   <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">Жоқ, қайту</button><button class="btn" onclick="closeModal();finish()">Иә, аяқтау</button></div></div></div>`;
+}
+function parseNum(s){ if(s===null||s===undefined) return NaN; s=String(s).replace('−','-').replace(',','.').replace(/\s/g,''); if(s===''||s==='-'||s==='.') return NaN; return Number(s); }
+function isRight(q,a){ if(a===null||a==='') return false; if(q.t==='mc') return a===q.ans; const x=parseNum(a); return !isNaN(x)&&Math.abs(x-q.ans)<1e-6; }
+function stopQuiz(){ if(S){ clearInterval(S.timer); S.active=false; } }
+
+/* ---------- Бетті жасыруды бақылау ---------- */
+document.addEventListener('visibilitychange',()=>{
+  if(!S||!S.active) return;
+  if(document.hidden){ const t=Date.now(); if(t-S.hiddenAt>800){ S.switches++; } S.hiddenAt=t; }
+  else{
+    modalEl.innerHTML=`<div class="modal"><div class="box"><h3>Ескерту!</h3>
+    <p>Сіз тест бетінен шықтыңыз (бетті жасырдыңыз немесе басқа қосымшаға ауыстыңыз). Тест жалғасады, бірақ <b>бетті жасырған жағдайда бағаңыз 1 балға төмендетіледі</b>.</p>
+    <p>Тест бетінен шығу саны: <b>${S.switches}</b>. Бұл мәлімет мұғалімге жіберіледі.</p>
+    <div style="text-align:right"><button class="btn" onclick="closeModal()">Түсіндім, жалғастыру</button></div></div></div>`;
+  }
+});
+window.addEventListener('beforeunload',e=>{ if(S&&S.active){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- Нәтиже ---------- */
+function finish(){
+  clearInterval(S.timer); S.active=false;
+  const marks=S.qs.map((q,i)=>isRight(q,S.ans[i]));
+  const raw=marks.filter(Boolean).length, pen=S.switches>0?1:0, score=Math.max(0,raw-pen);
+  const dur=Math.round((Date.now()-S.start)/1000);
+  const payload={ sheet:S.tp.date, topic:S.tp.title, code:S.tp.code, fi:S.fi, cls:S.cls, variant:S.variant,
+    raw, penalty:pen, score, max:10, switches:S.switches, localAttempt:S.localAtt,
+    mode:isTeacher()?'Мұғалім':'Оқушы',
+    answers:S.qs.map((q,i)=>`${i+1}:${marks[i]?'+':'−'}(${S.ans[i]===null||S.ans[i]===''?'—':(q.t==='mc'?'ABCD'[S.ans[i]]:S.ans[i])})`).join(' '),
+    duration:`${Math.floor(dur/60)} мин ${dur%60} с`, clientTime:new Date().toISOString() };
+  S.payload=payload;
+  app.innerHTML=headerHTML()+`<div class="panel res">
+   <h2>Тест аяқталды</h2><div class="meta">«${S.tp.title}» · ${S.tp.date} · ${S.variant}-нұсқа</div>
+   <div style="text-align:center;margin:8px 0 4px"><span class="big">${score} / 10</span><div class="hint">қорытынды балл</div></div>
+   <table><tbody>
+    <tr><td>Аты-жөні, сынып</td><td>${esc(S.fi)}, ${S.cls}</td></tr>
+    <tr><td>Дұрыс жауаптар</td><td>${raw} / 10</td></tr>
+    <tr><td>Бетті жасыру саны</td><td>${S.switches}${pen?' <span class="badc">(−1 балл)</span>':''}</td></tr>
+    <tr><td>Уақыты</td><td>${payload.duration}</td></tr>
+    <tr><td>Нәтижені жіберу</td><td id="sendst">жіберілуде…</td></tr></tbody></table>
+   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="resend" style="display:none" onclick="send()">Қайта жіберу</button><button class="btn" onclick="S=null;home()">Басты бетке</button></div></div>`;
+  send();
+}
+async function send(){
+  const st=document.getElementById('sendst'), rb=document.getElementById('resend');
+  if(!scriptReady()){ st.innerHTML='<span class="err">Apps Script URL қойылмаған — нәтиже кестеге жіберілмеді.</span>'; return; }
+  st.textContent='жіберілуде…'; rb.style.display='none';
+  try{
+    await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S.payload)});
+    st.innerHTML='<span class="okc">жіберілді ✓</span>';
+  }catch(e){ st.innerHTML='<span class="err">Байланыс жоқ. Интернетті тексеріп, қайта жіберіңіз.</span>'; rb.style.display='inline-block'; }
+}
+
+/* ---------- Мұғалімге: 3-нұсқа талдауы ---------- */
+function razbor(id){
+  if(!isTeacher()){ askPass(()=>razbor(id)); return; }
+  const tp=TOPICS.find(t=>t.id===id), qs=tp.v[2];
+  let h=headerHTML()+`<div class="panel" style="max-width:860px">
+   <div class="noprint" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn ghost small" onclick="home()">← Басты бет</button><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" onclick="razbor(${id})">Қайта бастау</button><button class="btn ghost small" onclick="document.querySelectorAll('.task').forEach(t=>revealTask(t))">Барлық шешуін көрсету</button><button class="btn ghost small" onclick="window.print()">Басып шығару</button></span></div>
+   <h2>3-нұсқа. Тапсырмаларды талдау</h2>
+   <div class="meta">${tp.date} · ${tp.title} · Оқу мақсаты: ${tp.code} — ${tp.goal}<br><i>Разбор 3-го варианта для работы с учащимися на уроке.</i></div>
+   <div class="theory">${tp.th}</div>`;
+  qs.forEach((q,i)=>{
+    const ans=q.t==='mc'?`${'ABCD'[q.ans]}) ${q.opts[q.ans]}`:String(q.ans).replace('.',',').replace('-','−');
+    h+=`<div class="task" data-i="${i}"${q.t==='mc'?` data-a="${q.ans}"`:''}><div><span class="n">${i+1}.</span> ${q.q}${q.t==='num'?' <span class="hint">(сандық жауап)</span>':''}</div>
+     ${q.fig?`<div class="fig">${q.fig}</div>`:''}
+     ${q.t==='mc'?`<div class="opts">${q.opts.map((o,k)=>`<div class="opt" data-k="${k}" role="button" tabindex="0"><span class="L">${'ABCD'[k]})</span><span>${o}</span></div>`).join('')}</div>`
+       :`<div class="num"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Жауапты енгізіңіз"><button type="button" class="btn ghost small mn">( − ) минус таңбасы</button></div>`}
+     <div class="chk noprint"><button class="btn small ck" disabled>Тексеру</button><button class="btn ghost small sh">Шешуін көрсету</button><span class="verdict"></span></div>
+     <div class="sol hid"><b>Шешуі:</b> ${q.sol?q.sol[0]:''}<i class="ru">Решение: ${q.sol?q.sol[1]:''}</i>
+     <div style="margin-top:4px">Жауабы: <span class="ans">${ans}</span></div></div></div>`;
+  });
+  app.innerHTML=h+`</div>`; window.scrollTo(0,0);
+  app.querySelectorAll('.task').forEach(t=>{
+    const q=qs[+t.dataset.i], ck=t.querySelector('.ck'), vd=t.querySelector('.verdict');
+    let sel=null;
+    if(q.t==='mc'){
+      t.querySelectorAll('.opt').forEach(el=>{
+        const pick=()=>{ if(t.dataset.done) return; t.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','wrong')); el.classList.add('sel'); sel=+el.dataset.k; vd.textContent=''; ck.disabled=false; };
+        el.onclick=pick; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} };
+      });
+    } else {
+      const inp=t.querySelector('input');
+      inp.oninput=()=>{ inp.value=inp.value.replace(/[^0-9.,\-−]/g,''); inp.classList.remove('no'); vd.textContent=''; ck.disabled=!inp.value.trim(); };
+      inp.onkeydown=e=>{ if(e.key==='Enter'&&!ck.disabled) ck.click(); };
+      t.querySelector('.mn').onclick=()=>{ if(t.dataset.done) return; let v=inp.value.replace('−','-'); v=v.startsWith('-')?v.slice(1):'-'+v; inp.value=v; inp.oninput(); inp.focus(); };
+    }
+    ck.onclick=()=>{
+      if(q.t==='mc'){
+        const el=t.querySelector(`.opt[data-k="${sel}"]`); el.classList.remove('sel');
+        if(sel===q.ans){ el.classList.add('right'); vd.innerHTML='<span class="okc">Дұрыс! ✓</span>'; revealTask(t); }
+        else { el.classList.add('wrong'); vd.innerHTML='<span class="badc">Қате ✗ — тағы ойланып көріңіз</span>'; ck.disabled=true; }
+      } else {
+        const inp=t.querySelector('input');
+        if(isRight(q,inp.value)){ inp.classList.add('ok'); vd.innerHTML='<span class="okc">Дұрыс! ✓</span>'; revealTask(t); }
+        else { inp.classList.add('no'); vd.innerHTML='<span class="badc">Қате ✗ — тағы ойланып көріңіз</span>'; ck.disabled=true; }
+      }
+    };
+    t.querySelector('.sh').onclick=()=>revealTask(t);
+  });
+}
+function revealTask(t){
+  t.dataset.done='1';
+  t.querySelector('.sol').classList.remove('hid');
+  t.querySelectorAll('.opt').forEach(x=>{ x.classList.add('lock'); x.classList.remove('sel'); });
+  if(t.dataset.a!==undefined){ const r=t.querySelector(`.opt[data-k="${t.dataset.a}"]`); if(r) r.classList.add('right'); }
+  const ck=t.querySelector('.ck'), sh=t.querySelector('.sh'); if(ck) ck.disabled=true; if(sh) sh.style.display='none';
+  const inp=t.querySelector('.num input'); if(inp) inp.readOnly=true;
+}
+
+/* ---------- Іске қосу ---------- */
+home();
+syncTime().then(()=>{ if(!S) home(); });
+setInterval(()=>{ if(!S && !document.querySelector('.panel')) home(); },60000);
+</script>
+</body>
+</html>
